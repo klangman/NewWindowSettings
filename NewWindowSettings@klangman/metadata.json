@@ -1,10 +1,11 @@
 {
+    "cinnamon-version": [
+      "5.4"
+    ],
+    "version": "github-dev",
     "uuid": "NewWindowSettings@klangman",
     "name": "New Window Settings",
-    "version": "github-dev",
     "description": "Configure newly opened application windows (always on top / on all workspaces)",
     "url": "https://github.com/klangman/AppOpenConfig",
-    "cinnamon-version": [
-        "4.0"
-    ]
+    "author": "klangman"
 }

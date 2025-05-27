@@ -4,7 +4,7 @@ A Cinnamon extension to configure newly opened windows based on the new windows 
 
 ## Requirements
 
-This extension requires Cinnamon 4.0 or better. I have done very limited testing older (pre 6.4) releases.
+This extension requires Cinnamon 5.4 or better. I have done very limited testing on older (pre 6.4) releases.
 
 ## Installation
 

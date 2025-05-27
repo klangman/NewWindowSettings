@@ -150,7 +150,7 @@ class NewWindowSettings {
       // So here we look to see if the last modified/removed autoSave entry was for the same window that is now closing.
       // If so, restore the entry because it was not the user who removed the onAllWorkspaces setting.
       if (this.lastEntry && this.lastEntry.metaWindow == metaWindow) {
-         log( "Restoring entry" );
+         //log( "Restoring entry" );
          let autoSave = this._settings.getValue("app-auto-save");
          if (this.lastEntry.modified) {
             autoSave[this.lastEntry.idx].onAllWorkspaces = this.lastEntry.onAllWorkspaces;
@@ -179,15 +179,15 @@ class NewWindowSettings {
                this.lastEntry = {above: autoSave[idx].above, onAllWorkspaces: autoSave[idx].onAllWorkspaces, metaWindow: metaWindow, idx: idx, modified: save};
             }
             if (save) {
-               log( `modifying entry for ${wmClass}` );
+               //log( `modifying entry for ${wmClass}` );
                autoSave[idx].above = metaWindow.above;
                autoSave[idx].onAllWorkspaces = metaWindow.on_all_workspaces;
             } else {
-               log( `removing entry for ${wmClass}` );
+               //log( `removing entry for ${wmClass}` );
                autoSave.splice(idx,1);
             }
          } else if (save) {
-            log( `adding new entry for ${wmClass}` );
+            //log( `adding new entry for ${wmClass}` );
             autoSave.push( {wmClass: wmClass, above: metaWindow.above, onAllWorkspaces: metaWindow.on_all_workspaces} );
          }
          this._settings.setValue("app-auto-save", autoSave.slice());
