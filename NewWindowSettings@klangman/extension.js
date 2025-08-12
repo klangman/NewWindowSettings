@@ -15,14 +15,14 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-const Settings      = imports.ui.settings;
+const Settings = imports.ui.settings;
 const SignalManager = imports.misc.signalManager;
-const Meta          = imports.gi.Meta;
-const Cinnamon      = imports.gi.Cinnamon;
+const Meta = imports.gi.Meta;
+const Cinnamon = imports.gi.Cinnamon;
 
 const WorkspaceRule = {
    Default: 100,
-   All:     101
+   All: 101
 }
 
 let extension;
@@ -65,7 +65,7 @@ class NewWindowSettings {
 
       // Listen to settings changes for existing windows
       let windows = global.display.list_windows(0);
-      for (let i=0 ; i < windows.length ; i++ ){
+      for (let i = 0; i < windows.length; i++) {
          this._signalManager.connect(windows[i], 'notify::above', this._updateAutoSave, this);
          this._signalManager.connect(windows[i], 'notify::on-all-workspaces', this._updateAutoSave, this);
       }
@@ -94,7 +94,7 @@ class NewWindowSettings {
       if (!dialog) {
          // Apply the rules that are forced on new windows
          let rules = this._settings.getValue("app-settings-list");
-         let rule = rules.find( (element) => element.enabled === true && (element.description == appID || element.description == wmClass) );
+         let rule = rules.find((element) => element.enabled === true && (element.description == appID || element.description == wmClass));
          if (rule) {
             if (rule.workspace === WorkspaceRule.All) {
                metaWindow.stick();
@@ -105,17 +105,22 @@ class NewWindowSettings {
             if (rule.maximized) {
                metaWindow.maximize(Meta.MaximizeFlags.HORIZONTAL | Meta.MaximizeFlags.VERTICAL);
             }
-         } else {
-            // There are no forced rules for this window, so look if the window has any auto saved setting that we can apply
-            let autoSave = this._settings.getValue("app-auto-save");
-            let saved = autoSave.find( (element) => element.wmClass == wmClass );
-            if (saved) {
-               if (this._settings.getValue("auto-save-on-all-workspaces") && saved.onAllWorkspaces) {
-                  metaWindow.stick();
-               }
-               if (this._settings.getValue("auto-save-above") && saved.above) {
-                  metaWindow.make_above();
-               }
+         }
+
+         // Apply global maximize setting if enabled (for all windows except dialogs)
+         if (this._settings.getValue("auto-save-maximized") && !rule?.maximized) {
+            metaWindow.maximize(Meta.MaximizeFlags.HORIZONTAL | Meta.MaximizeFlags.VERTICAL);
+         }
+
+         // There are no forced rules for this window, so look if the window has any auto saved setting that we can apply
+         let autoSave = this._settings.getValue("app-auto-save");
+         let saved = autoSave.find((element) => element.wmClass == wmClass);
+         if (saved) {
+            if (this._settings.getValue("auto-save-on-all-workspaces") && saved.onAllWorkspaces) {
+               metaWindow.stick();
+            }
+            if (this._settings.getValue("auto-save-above") && saved.above) {
+               metaWindow.make_above();
             }
          }
          /*
@@ -156,7 +161,7 @@ class NewWindowSettings {
             autoSave[this.lastEntry.idx].onAllWorkspaces = this.lastEntry.onAllWorkspaces;
          } else {
             let wmClass = metaWindow.get_wm_class();
-            autoSave.push( {wmClass: wmClass, above: this.lastEntry.above, onAllWorkspaces: this.lastEntry.onAllWorkspaces} );
+            autoSave.push({ wmClass: wmClass, above: this.lastEntry.above, onAllWorkspaces: this.lastEntry.onAllWorkspaces });
          }
          this._settings.setValue("app-auto-save", autoSave.slice());
       }
@@ -172,11 +177,11 @@ class NewWindowSettings {
       if (windowType !== Meta.WindowType.DIALOG && windowType !== Meta.WindowType.MODAL_DIALOG) {
          let autoSave = this._settings.getValue("app-auto-save");
          let wmClass = metaWindow.get_wm_class();
-         let idx = autoSave.findIndex( (element) => element.wmClass == wmClass );
+         let idx = autoSave.findIndex((element) => element.wmClass == wmClass);
          let save = (metaWindow.above || metaWindow.on_all_workspaces);
          if (idx !== -1) {
             if (autoSave[idx].onAllWorkspaces && !metaWindow.on_all_workspaces) {
-               this.lastEntry = {above: autoSave[idx].above, onAllWorkspaces: autoSave[idx].onAllWorkspaces, metaWindow: metaWindow, idx: idx, modified: save};
+               this.lastEntry = { above: autoSave[idx].above, onAllWorkspaces: autoSave[idx].onAllWorkspaces, metaWindow: metaWindow, idx: idx, modified: save };
             }
             if (save) {
                //log( `modifying entry for ${wmClass}` );
@@ -184,11 +189,11 @@ class NewWindowSettings {
                autoSave[idx].onAllWorkspaces = metaWindow.on_all_workspaces;
             } else {
                //log( `removing entry for ${wmClass}` );
-               autoSave.splice(idx,1);
+               autoSave.splice(idx, 1);
             }
          } else if (save) {
             //log( `adding new entry for ${wmClass}` );
-            autoSave.push( {wmClass: wmClass, above: metaWindow.above, onAllWorkspaces: metaWindow.on_all_workspaces} );
+            autoSave.push({ wmClass: wmClass, above: metaWindow.above, onAllWorkspaces: metaWindow.on_all_workspaces });
          }
          this._settings.setValue("app-auto-save", autoSave.slice());
       }
@@ -196,7 +201,7 @@ class NewWindowSettings {
 }
 
 function init(extensionMeta) {
-    extension = new NewWindowSettings(extensionMeta);
+   extension = new NewWindowSettings(extensionMeta);
 }
 
 function enable() {
