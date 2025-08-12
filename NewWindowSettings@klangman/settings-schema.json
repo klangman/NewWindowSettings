@@ -3,45 +3,114 @@
         "type": "header",
         "description": "New window settings to restore for all applications"
     },
-
-    "auto-save-above" : {
+    "auto-save-above": {
         "type": "switch",
         "default": true,
         "description": "Automatically restore \"Always on Top\""
     },
-    "auto-save-on-all-workspaces" : {
+    "auto-save-on-all-workspaces": {
         "type": "switch",
         "default": true,
         "description": "Automatically restore \"Always on Visible Workspace\""
     },
-
-
+    "auto-save-maximized": {
+        "type": "switch",
+        "default": false,
+        "description": "Automatically maximize all new windows"
+    },
     "custom-header": {
         "type": "generic",
         "description": "New window setting to force for specific applications"
     },
-
-    "app-settings-list" : {
-        "type" : "generic",
-        "description" : "App settings",
-        "columns" : [
-            {"id": "enabled",      "title": "Enabled",                 "type": "boolean", "default": true},
-            {"id": "description",  "title": "Description",             "type": "string",  "default": "" },
-            {"id": "monitor",      "title": "Change Monitor",          "type": "integer", "default": 100, "options": { "Default" : 100, "1" : 1, "2" : 2, "3" : 3, "4" : 4 } },
-            {"id": "workspace",    "title": "Change Workspace",        "type": "integer", "default": 100, "options": { "Default" : 100, "All" : 101, "1" : 1, "2" : 2, "3" : 3, "4" : 4 } },
-            {"id": "size",         "title": "Set Size (width,height)", "type": "string",  "default": ""},
-            {"id": "location",     "title": "Set Location (x,y)",      "type": "string",  "default": ""},
-            {"id": "always_on_top","title": "Always on top",           "type": "boolean", "default": false},
-            {"id": "minimized",    "title": "Start Minimized",         "type": "boolean", "default": false},
-            {"id": "maximized",    "title": "Start Maximized",         "type": "boolean", "default": false}
+    "app-settings-list": {
+        "type": "generic",
+        "description": "App settings",
+        "columns": [
+            {
+                "id": "enabled",
+                "title": "Enabled",
+                "type": "boolean",
+                "default": true
+            },
+            {
+                "id": "description",
+                "title": "Description",
+                "type": "string",
+                "default": ""
+            },
+            {
+                "id": "monitor",
+                "title": "Change Monitor",
+                "type": "integer",
+                "default": 100,
+                "options": {
+                    "Default": 100,
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4
+                }
+            },
+            {
+                "id": "workspace",
+                "title": "Change Workspace",
+                "type": "integer",
+                "default": 100,
+                "options": {
+                    "Default": 100,
+                    "All": 101,
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4
+                }
+            },
+            {
+                "id": "size",
+                "title": "Set Size (width,height)",
+                "type": "string",
+                "default": ""
+            },
+            {
+                "id": "location",
+                "title": "Set Location (x,y)",
+                "type": "string",
+                "default": ""
+            },
+            {
+                "id": "always_on_top",
+                "title": "Always on top",
+                "type": "boolean",
+                "default": false
+            },
+            {
+                "id": "minimized",
+                "title": "Start Minimized",
+                "type": "boolean",
+                "default": false
+            },
+            {
+                "id": "maximized",
+                "title": "Start Maximized",
+                "type": "boolean",
+                "default": false
+            }
         ],
         "tooltip": "A List of application specific setting to apply to newly opened windows",
-        "default" : [
-            { "enabled": false, "description": "Spotify", "monitor": 100, "workspace": 101, "size": "", "location": "", "always_on_top": false, "minimized": false, "maximized": false }
+        "default": [
+            {
+                "enabled": false,
+                "description": "Spotify",
+                "monitor": 100,
+                "workspace": 101,
+                "size": "",
+                "location": "",
+                "always_on_top": false,
+                "minimized": false,
+                "maximized": false
+            }
         ]
     },
-
-
     "app-auto-save": {
         "type": "generic",
         "default": []
